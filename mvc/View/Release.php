@@ -119,7 +119,6 @@ class ReleaseView extends View {
         $select->setLabel('Type');
         echo $select->create(
             [
-                'type'     => 'text',
                 'id'       => 'type-id',
                 'name'     => 'type_id',
                 'class'    => 'form-control',
@@ -141,7 +140,6 @@ class ReleaseView extends View {
         $select->setLabel('Status');
         echo $select->create(
             [
-                'type'     => 'text',
                 'id'       => 'status-id',
                 'name'     => 'status_id',
                 'class'    => 'form-control',
@@ -303,7 +301,6 @@ class ReleaseView extends View {
             $select->setLabel('Type');
             echo $select->create(
                 [
-                    'type'     => 'text',
                     'id'       => 'type-id',
                     'name'     => 'type_id',
                     'class'    => 'form-control',
@@ -326,7 +323,6 @@ class ReleaseView extends View {
             $select->setLabel('Status');
             echo $select->create(
                 [
-                    'type'     => 'text',
                     'id'       => 'status-id',
                     'name'     => 'status_id',
                     'class'    => 'form-control',
