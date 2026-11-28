@@ -79,7 +79,6 @@ class ButtonView extends View {
         $select->setLabel('Platform');
         echo $select->create(
             [
-                'type'     => 'text',
                 'id'       => 'platform-id',
                 'name'     => 'platform_id',
                 'class'    => 'form-control',
@@ -180,7 +179,6 @@ class ButtonView extends View {
             $select->setLabel('Platform');
             echo $select->create(
                 [
-                    'type'     => 'text',
                     'id'       => 'platform-id',
                     'name'     => 'platform_id',
                     'class'    => 'form-control',
