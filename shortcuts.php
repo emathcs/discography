@@ -60,9 +60,10 @@ function discography_col( $image_id = null, $post_id = 0, $class = 'discography-
             // Generate the url
             $url = get_permalink( $post_id );
         }
+
         $local_content .= '<div class="discography-col discography-col-12 ' . $class . '" data-id="' . $image_id . '">';
         $local_content .=      strlen( $url ) ? '<a href="' . esc_url( $url ) . '">' : '';
-        $local_content .= '        <img src="' . wp_get_attachment_image_url( $image_id , $size ) . '" class="discography-gallery-image-item-img">';
+        $local_content .=          wp_get_attachment_image( $image_id, $size );
         $local_content .=      strlen( $url ) ? '</a>' : '';
         $local_content .= '</div>';
     }
