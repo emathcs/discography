@@ -41,13 +41,15 @@ function discography_button( $button = null, $label = true ) {
 /**
  * Generate a column
  *
- * @param Array  $image_id Image ID  Default 0
- * @param String $post_id  Post ID   Default 0
- * @param String $class    CSS class Default 'discography-col-sm-6'
+ * @param Array  $image_id Image ID   Default 0
+ * @param String $post_id  Post ID    Default 0
+ * @param String $class    CSS class  Default discography-col-sm-6
+ * @param String $size     Image size Default medium
  * @return String Gallery item
  */
-function discography_col( $image_id = null, $post_id = 0, $class = 'discography-col-md-6' ) {
+function discography_col( $image_id = null, $post_id = 0, $class = 'discography-col-md-6', $size = 'medium') {
     $local_content  = '';
+    $size = 'medium' == $size || 'full' == $size ? $size : 'medium';
     // Checking it the id is valid
     if ( $image_id ) {
         // Not a valid Post ID
@@ -59,7 +61,7 @@ function discography_col( $image_id = null, $post_id = 0, $class = 'discography-
         }
         $local_content .= '<div class="discography-col discography-col-12 ' . $class . '" data-id="' . $image_id . '">';
         $local_content .=      strlen( $url ) ? '<a href="' . esc_url( $url ) . '">' : '';
-        $local_content .= '        <img src="' . wp_get_attachment_image_url( $image_id , 'medium' ) . '" class="discography-gallery-image-item-img">';
+        $local_content .= '        <img src="' . wp_get_attachment_image_url( $image_id , $size ) . '" class="discography-gallery-image-item-img">';
         $local_content .=      strlen( $url ) ? '</a>' : '';
         $local_content .= '</div>';
     }
@@ -141,6 +143,7 @@ function discography( $atts = [], $content = null , $tag = '' ) {
     if ( $total ) {
         // Get the parameters
         $skip  = isset( $atts['skip'] ) ? $atts['skip'] : '';
+        $size  = isset( $atts['size'] ) ? $atts['size'] : '';
         $class = isset( $atts['class'] ) ? $atts['class'] : 'discography-col-md-6 discography-col-lg-4';
         // Start the gallery
         $local_content .= '<div class="discography-row">';
@@ -150,7 +153,7 @@ function discography( $atts = [], $content = null , $tag = '' ) {
             // Image ID
             $image_id = $records[$i]->id === $skip ? null : $records[$i]->image_id;
             // Generate an item
-            $local_content .= discography_col( $image_id , $post_id, $class );
+            $local_content .= discography_col( $image_id , $post_id, $class, $size);
         }
         $local_content .= '</div>';
     }
@@ -183,12 +186,13 @@ function discography_cover( $atts = [], $content = null , $tag = '' ) {
                 $wpdb->prepare( "SELECT * FROM $table_name WHERE release_id=%d", $id )
             );
             // Get the parameters
+            $size  = isset( $atts['size'] ) ? $atts['size'] : '';
             $class = isset( $atts['class'] ) ? $atts['class'] : '';
             // Total
             $total = count( $buttons );
             // Generate the gallery
             $local_content .= '<div class="discography-row">';
-            $local_content .=      discography_col( $record->image_id, 0, $class );
+            $local_content .=      discography_col( $record->image_id, 0, $class , $size);
             $local_content .= '    <div class="discography-col discography-col-12">';
             for ( $i = 0; $i < $total; $i++ ) {
                 // Gererate the buttons
