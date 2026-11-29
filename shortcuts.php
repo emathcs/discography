@@ -195,7 +195,7 @@ function discography_cover( $atts = [], $content = null , $tag = '' ) {
             // Generate the gallery
             $local_content .= '<div class="discography-row">';
             $local_content .=      discography_col( $record->image_id, 0, $class , $size);
-            $local_content .= '    <div class="discography-col discography-col-12">';
+            $local_content .= '    <div class="discography-col discography-col-12 discography-col-sm-6 discography-col-md-4">';
             for ( $i = 0; $i < $total; $i++ ) {
                 // Gererate the buttons
                 $local_content .= discography_button( $buttons[$i] );
