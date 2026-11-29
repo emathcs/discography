@@ -49,7 +49,8 @@ function discography_button( $button = null, $label = true ) {
  */
 function discography_col( $image_id = null, $post_id = 0, $class = 'discography-col-md-6', $size = 'medium') {
     $local_content  = '';
-    $size = 'medium' == $size || 'full' == $size ? $size : 'medium';
+    $sizes = [ 'thumbnail' => true, 'medium' => true, 'large' => true, 'full' => true ];
+    $size = isset( $sizes[$size] ) ? $size : 'medium' ;
     // Checking it the id is valid
     if ( $image_id ) {
         // Not a valid Post ID
